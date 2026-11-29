@@ -432,9 +432,13 @@ body.dark-mode .footer { background: #0a0b0c; }
   body.dark-mode .nav-cta { margin-right: 0; }
 }
 
-/* KANC Studio editorial identity — 2026 refresh */
-.brand { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; width: max-content; min-width: 100px; text-decoration: none; }
-.brand .brand-wordmark { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; color: var(--ink); }
-.brand .brand-wordmark strong { font-family: var(--serif); font-size: 25px; line-height: .9; letter-spacing: .055em; font-weight: 500; }
-.brand .brand-wordmark small { font-family: var(--sans); font-size: 8px; font-weight: 700; line-height: 1; letter-spacing: .4em; margin-left: 2px; }
-@media (max-width: 600px) { .brand .brand-wordmark strong { font-size: 22px; } .brand .brand-wordmark small { font-size: 7px; } }
+/* KANC Studio editorial identity — refined, high-contrast wordmark */
+.brand { display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; width: max-content; min-width: 116px; text-decoration: none; }
+.brand .brand-wordmark { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; color: var(--ink); }
+.brand .brand-wordmark strong { font-family: var(--serif); font-size: 29px; line-height: .98; letter-spacing: .045em; font-weight: 600; }
+.brand .brand-wordmark small { font-family: var(--sans); font-size: 9px; font-weight: 700; line-height: 1; letter-spacing: .36em; margin-left: 2px; }
+@media (max-width: 600px) {
+  .brand { min-width: 104px; }
+  .brand .brand-wordmark strong { font-size: 25px; }
+  .brand .brand-wordmark small { font-size: 8px; letter-spacing: .33em; }
+}
