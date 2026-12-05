@@ -442,3 +442,108 @@ body.dark-mode .footer { background: #0a0b0c; }
   .brand .brand-wordmark strong { font-size: 25px; }
   .brand .brand-wordmark small { font-size: 8px; letter-spacing: .33em; }
 }
+
+.home-work {
+  background: var(--paper);
+}
+.home-work .work-head {
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px 30px;
+  margin-bottom: clamp(20px, 4vw, 52px);
+}
+.home-work .work-head h2 {
+  margin: 0;
+}
+.home-work-list {
+  border-top: 1px solid var(--line);
+}
+.home-work-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-areas: "media copy";
+  align-items: center;
+  gap: clamp(26px, 5vw, 84px);
+  padding-block: clamp(30px, 5vw, 78px);
+  border-bottom: 1px solid var(--line);
+}
+.home-work-project--jewellery {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  grid-template-areas: "copy media";
+}
+.home-work-copy {
+  grid-area: copy;
+}
+.home-work-type {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  margin: 0 0 16px;
+}
+.home-work-copy h3 {
+  font: 500 clamp(32px, 4.2vw, 66px)/1.05 var(--serif);
+  letter-spacing: -.04em;
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+.home-work-copy > p:not(.home-work-type) {
+  max-width: 47ch;
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0 0 22px;
+}
+.home-work-links {
+  display: flex;
+  align-items: start;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.home-work-media {
+  grid-area: media;
+  display: block;
+  border: 1px solid var(--line);
+}
+.home-work-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.home-work-media--wardrobe {
+  background: #2a1d16;
+}
+.home-work-media--jewellery {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+  background: #e6d6bb;
+}
+.home-work-campaign {
+  display: block;
+}
+.home-work-product-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.home-work-product-strip img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-work-media--wardrobe,
+  .home-work-campaign {
+    transition: filter .24s ease;
+  }
+  .home-work-media--wardrobe:hover,
+  .home-work-campaign:hover {
+    filter: brightness(1.07);
+  }
+}
+@media (max-width: 760px) {
+  .home-work-project,
+  .home-work-project--jewellery {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "media";
+  }
+}
