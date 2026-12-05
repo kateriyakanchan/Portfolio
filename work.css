@@ -202,3 +202,21 @@
   .case-study-grid { grid-template-columns: 1fr; }
   .case-study-grid > div { border-left: 1px solid var(--line); }
 }
+
+.work-case-visual--wardrobe {
+  min-height: 0;
+  align-self: center;
+  background: #2a1d16;
+}
+.work-case-visual--wardrobe::before {
+  content: none;
+}
+.work-case-visual--wardrobe > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.work-case-visual--wardrobe .case-badge {
+  top: auto;
+  bottom: 14px;
+}
