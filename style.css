@@ -514,36 +514,19 @@ body.dark-mode .footer { background: #0a0b0c; }
   background: #2a1d16;
 }
 .home-work-media--jewellery {
-  display: grid;
-  grid-template-rows: minmax(0, 3fr) minmax(0, 1fr);
-  gap: clamp(4px, 1vw, 8px);
-  padding: clamp(4px, 1vw, 8px);
-  background: #e6d6bb;
+  background: #241610;
+  overflow: hidden;
 }
-.home-work-campaign {
-  display: block;
-}
-.home-work-product-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-}
-.home-work-media--wardrobe img,
-.home-work-campaign img,
-.home-work-product-strip img {
+.home-work-media--jewellery img {
   height: 100%;
-  object-fit: contain;
-}
-.home-work-product-strip > a {
-  min-height: 0;
+  object-fit: cover;
+  object-position: center;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .home-work-media--wardrobe,
-  .home-work-campaign {
+  .home-work-media {
     transition: filter .24s ease;
   }
-  .home-work-media--wardrobe:hover,
-  .home-work-campaign:hover {
+  .home-work-media:hover {
     filter: brightness(1.07);
   }
 }
