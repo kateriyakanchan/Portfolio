@@ -253,13 +253,14 @@
   background: #2a1d16;
   overflow: hidden;
 }
-.portfolio-preview img {
+.portfolio-preview > img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 .portfolio-project-copy h2,
+.portfolio-project-copy h3,
 .portfolio-more h2 {
   font: 500 clamp(30px, 4vw, 57px)/1.08 var(--serif);
   letter-spacing: -.04em;
@@ -310,10 +311,12 @@
 .portfolio-more {
   padding-block: clamp(42px, 6vw, 88px);
 }
-.portfolio-more-list {
-  border-top: 1px solid var(--line);
-  margin-top: 24px;
-  padding-top: clamp(28px, 4vw, 54px);
+.portfolio-preview--mockup {
+  position: relative;
+  min-height: 300px;
+}
+.portfolio-preview--mockup > [role="img"] {
+  inset: clamp(8px, 2vw, 22px);
 }
 @media (max-width: 760px) {
   .portfolio-project {
