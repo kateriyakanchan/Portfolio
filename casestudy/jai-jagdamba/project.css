@@ -1,5 +1,6 @@
 .jj-case {
-  background: var(--bg, #f4f0e9);
+  color: var(--ink);
+  background: var(--paper);
 }
 .jj-case h1,
 .jj-case h2,
