@@ -58,6 +58,19 @@ document.querySelectorAll('.nav-links a').forEach(link => {
   link.addEventListener('click', () => setMenuOpen(false));
 });
 
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav?.classList.contains('open')) {
+    setMenuOpen(false);
+    toggle?.focus();
+  }
+});
+
+document.addEventListener('click', event => {
+  if (nav?.classList.contains('open') && !nav.contains(event.target)) {
+    setMenuOpen(false);
+  }
+});
+
 const inquiryForm = document.querySelector('.inquiry-form');
 inquiryForm?.addEventListener('submit', async (event) => {
   event.preventDefault();

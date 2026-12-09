@@ -1,6 +1,6 @@
-# KANC STUDIO — Shopify Development Portfolio
+# KANC STUDIO — Brand & Digital Studio
 
-This repository contains a static portfolio website built with HTML, CSS and vanilla JavaScript. The four storefront/product-page examples are independent concept demos, not paid client projects.
+This repository contains a static portfolio website for KANC Studio, covering brand identity, website design and development, and e-commerce. It is built with HTML, CSS and vanilla JavaScript. Storefront and product-page examples are independent concept demos, not paid client projects.
 
 ## Run locally
 Open `index.html` in a browser, use VS Code + Live Server, or run a local static server from the repository root:
