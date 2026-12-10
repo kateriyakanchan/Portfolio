@@ -138,3 +138,21 @@ if ('IntersectionObserver' in window) {
 } else {
   revealElements.forEach(element => element.classList.add('visible'));
 }
+
+/* Studio experience: optional contact context and accessible comparison. */
+const studioService = document.querySelector('.inquiry-form select[name="service"]');
+if (studioService) {
+  const requested = new URLSearchParams(window.location.search).get('service');
+  if (requested && Array.from(studioService.options).some(option => option.value === requested)) studioService.value = requested;
+}
+document.querySelectorAll('.studio-compare').forEach(compare => {
+  const range = compare.querySelector('input[type="range"]');
+  if (!range) return;
+  const paint = () => {
+    compare.style.setProperty('--compare', range.value + '%');
+    range.setAttribute('aria-valuetext', range.value + '% redesign revealed');
+  };
+  range.addEventListener('input', paint);
+  paint();
+  compare.classList.add('studio-compare-ready');
+});
