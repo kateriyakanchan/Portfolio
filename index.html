@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=44">
+  <link rel="stylesheet" href="style.css?v=45">
 </head>
 <body id="top">
   <header class="nav-wrap">
@@ -58,7 +58,7 @@
   </header>
 
   <main>
-    <section id="home" class="hero hero-showcase">
+    <section id="home" class="hero hero-showcase studio-hero">
       <div class="container hero-showcase-grid">
         <div class="hero-heading reveal">
           <p class="eyebrow"><span></span> BRAND IDENTITY · WEBSITES · E-COMMERCE</p>
@@ -70,6 +70,15 @@
             <a class="button button-dark" href="/services/">EXPLORE WHAT WE DO <span>↗</span></a>
             <a class="button button-ghost" href="/contact/">LET’S BUILD SOMETHING <span>↗</span></a>
           </div>
+        </div>
+        <div class="studio-board" aria-label="Interactive studio design experiment">
+          <fieldset class="studio-switch"><legend>THE KANC LAB / 01 · TRY A STYLE</legend>
+            <input type="radio" name="studio-mood" id="mood-editorial" checked><label for="mood-editorial">Editorial</label>
+            <input type="radio" name="studio-mood" id="mood-bold"><label for="mood-bold">Bold</label>
+            <input type="radio" name="studio-mood" id="mood-minimal"><label for="mood-minimal">Minimal</label>
+            <div class="studio-art"><span class="studio-art-index">FIG. 01 — TYPE &amp; FEELING</span><span class="studio-art-type">Make it<br><em>feel like you.</em></span><span class="studio-art-orbit" aria-hidden="true"></span><span class="studio-art-note">same words,<br>different personality ↗</span><span class="studio-art-foot">DESIGN WITH FEELING. BUILT WITH LOGIC.</span></div>
+          </fieldset>
+          <a class="text-link studio-board-link" href="/lab/">MORE STUDIO EXPERIMENTS <span>↗</span></a>
         </div>
       </div>
     </section>
@@ -87,6 +96,12 @@
         </div>
       </div>
     </section>
+
+    <section class="studio-paths section" aria-labelledby="path-heading"><div class="container"><p class="eyebrow"><span></span> PICK YOUR STARTING POINT</p><h2 id="path-heading">Where are you <em>right now?</em></h2><div class="studio-path-grid">
+      <a href="/contact/?service=E-commerce%20website%20or%20online%20store"><small>01 / THE FIRST STORE</small><strong>I sell through Instagram or WhatsApp.</strong><span>Let’s give your products a home ↗</span></a>
+      <a href="/contact/?service=Website%20design%20and%20development"><small>02 / THE MAKEOVER</small><strong>My website doesn’t feel like me anymore.</strong><span>Let’s rethink it ↗</span></a>
+      <a href="/contact/?service=Brand%20identity"><small>03 / THE NEW IDEA</small><strong>I’m building something from scratch.</strong><span>Let’s find a direction ↗</span></a>
+    </div></div></section>
 
     <section id="services" class="services section section-dark">
       <div class="container">
@@ -156,12 +171,18 @@
       </div>
     </section>
 
-    <section class="about section" aria-labelledby="founder-heading">
+    <section class="about section studio-founder" aria-labelledby="founder-heading">
       <div class="container two-col">
         <div class="section-intro reveal"><p class="eyebrow"><span></span> A LITTLE PERSONAL</p><h2 id="founder-heading">Hi, I’m Kanchan.<br><em>The human behind the pixels.</em></h2></div>
-        <div class="about-copy reveal"><p class="lead">I’m a developer who loves design, the little details and figuring out how things work.</p><p>KANC Studio is where I bring those interests together. When you reach out, you’re speaking directly to the person who will work on your project.</p><a class="text-link" href="/about/">GET TO KNOW ME <span>↗</span></a></div>
+        <div class="about-copy reveal"><p class="lead">I’m a developer who loves design, the little details and figuring out how things work.</p><p>KANC Studio is where I bring those interests together. When you reach out, you’re speaking directly to the person who will work on your project.</p><a class="text-link" href="/about/">GET TO KNOW ME <span>↗</span></a><p class="studio-signature">Kanchan<span> / Founder &amp; creative developer</span></p></div>
       </div>
     </section>
+
+    <section class="studio-notes section"><div class="container"><p class="eyebrow"><span></span> THE STUDIO NOTEBOOK</p><h2>Good things start <em>with curiosity.</em></h2><div class="studio-path-grid">
+      <a href="/lab/"><small>01 / THE KANC LAB</small><strong>What happens when design meets code?</strong><span>Play with our experiments ↗</span></a>
+      <a href="/casestudy/jai-jagdamba/#jj-compare-heading"><small>02 / THE DIGITAL MAKEOVER</small><strong>Same shirts. A different shopping experience.</strong><span>Compare the layouts ↗</span></a>
+      <a href="/journal/"><small>03 / STUDIO JOURNAL</small><strong>Things worth knowing before building a website.</strong><span>Read the notes ↗</span></a>
+    </div></div></section>
 
     <section id="contact" class="contact section-dark">
       <div class="container contact-inner reveal">
@@ -177,13 +198,13 @@
     <div class="container footer-inner">
       <div class="footer-main">
         <div class="footer-brand"><strong>KANC STUDIO</strong><p>Design with feeling. Built with logic.</p></div>
-        <div class="footer-group"><p class="footer-label">EXPLORE</p><nav class="footer-nav" aria-label="Explore the site"><a href="/about/">About</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/process/">Process</a><a href="/journal/">Journal</a></nav></div>
+        <div class="footer-group"><p class="footer-label">EXPLORE</p><nav class="footer-nav" aria-label="Explore the site"><a href="/about/">About</a><a href="/services/">Services</a><a href="/work/">Work</a><a href="/process/">Process</a><a href="/journal/">Journal</a><a href="/lab/">Studio Lab</a></nav></div>
         <div class="footer-group footer-contact"><p class="footer-label">GET IN TOUCH</p><a class="footer-cta" href="/contact/">START A PROJECT <span aria-hidden="true">↗</span></a><a class="footer-email" href="mailto:hello.kancstudio@gmail.com">hello.kancstudio@gmail.com</a><a class="footer-email" href="https://www.instagram.com/kancstudio/" target="_blank" rel="noopener noreferrer">Instagram @kancstudio ↗</a></div>
       </div>
       <div class="footer-bottom"><span>© 2026 KANC STUDIO. Design &amp; development in Jaipur.</span><a href="/#top">Back to top ↑</a></div>
     </div>
   </footer>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=13"></script>
 </body>
 </html>
