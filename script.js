@@ -34,10 +34,12 @@ const setTheme = (isDark) => {
   themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
   themeToggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#171819' : '#f4f0e9');
-  localStorage.setItem('kanchan-theme', isDark ? 'dark' : 'light');
+  try { localStorage.setItem('kanchan-theme', isDark ? 'dark' : 'light'); } catch {}
 };
 
-setTheme(localStorage.getItem('kanchan-theme') === 'dark');
+let savedTheme = false;
+try { savedTheme = localStorage.getItem('kanchan-theme') === 'dark'; } catch {}
+setTheme(savedTheme);
 themeToggle.addEventListener('click', () => setTheme(!document.body.classList.contains('dark-mode')));
 
 toggle?.setAttribute('aria-controls', 'site-navigation');
