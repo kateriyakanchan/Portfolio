@@ -38,16 +38,122 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=47">
   <style>
-    .studio-banner.studio-banner--text {
-      display: block;
+    /* Homepage additions use the studio typefaces and theme colours. */
+    .studio-hero { border-bottom: 1px solid var(--line); }
+    .studio-banner { grid-template-columns: 1.1fr .9fr; }
+    .studio-banner-copy h1 { max-width: none; line-height: 1.08; }
+    .studio-banner-copy h1 em { white-space: nowrap; }
+    .studio-banner-copy .hero-text { max-width: 54ch; line-height: 1.65; }
+    .hero-text + .hero-text { margin-top: 14px; }
+    .studio-banner-copy .studio-banner-note {
+      display: inline-block;
+      position: relative;
+      margin-top: 12px;
+      color: var(--ink);
+      font-size: 20px;
     }
-    .studio-banner--text .studio-banner-copy h1 {
-      max-width: 19ch;
+    .studio-banner-note svg {
+      position: absolute;
+      bottom: -10px;
+      left: 36%;
+      width: 68%;
+      stroke-dasharray: 1;
+      animation: pencil 1s .35s backwards;
     }
-    .home-work-list--text .home-work-project {
-      display: block;
+    @keyframes pencil { from { stroke-dashoffset: 1; } }
+    .studio-banner-copy .hero-actions { margin-bottom: 0; }
+    .design-note {
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+      border: none;
+      color: var(--ink);
+      text-align: center;
+    }
+    .design-note legend {
+      width: 100%;
+      padding: 0 0 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+    }
+    .design-note legend span { float: right; }
+    .design-note legend { text-align: left; }
+    .design-note h2 { font: italic 500 clamp(21px, 2vw, 28px)/1.3 var(--serif); margin: 18px 0 0; }
+    .design-note input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .design-note label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 13px;
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 13px;
+      border-bottom: 2px solid transparent;
+      color: var(--showcase-muted);
+    }
+    .design-note label:hover, .design-note input:checked + label { color: var(--ink); border-color: currentColor; }
+    .design-note input:focus-visible + label { outline: 2px solid currentColor; outline-offset: 2px; }
+    .design-note .drawing { display: block; width: 100%; height: clamp(205px, 19vw, 268px); }
+    .drawing .guides { opacity: .34; }
+    .drawing .size, .drawing .worn, .note-captions p { display: none; }
+    .drawing .jewel { transform-origin: 210px 55px; transition: transform .48s ease; }
+    .drawing .metal { fill: var(--metal-fill, var(--paper)); }
+    .drawing .pearl { fill: var(--pearl-fill, var(--paper)); }
+    #note-sketch:checked ~ .drawing .jewel { transform: rotate(8deg) translateX(11px); }
+    #note-sketch:checked ~ .drawing .contour { animation: pencil .9s ease backwards; stroke-dasharray: 1; }
+    #note-detail:checked ~ .drawing .size,
+    #note-store:checked ~ .drawing .worn { display: inline; animation: ink-in .45s ease; }
+    #note-detail:checked ~ .drawing .jewel { transform: translateX(-26px); }
+    #note-store:checked ~ .drawing .jewel { transform: translate(16px, 43px) scale(.49); }
+    #note-detail:checked ~ .drawing .guides, #note-store:checked ~ .drawing .guides { display: none; }
+    .design-note input:not(#note-sketch):checked ~ .drawing .jewel {
+      color: #694525;
+      --metal-fill: url(#brass);
+      --pearl-fill: url(#pearl);
+    }
+    .note-captions { min-height: 4.6em; margin: 12px auto 0; max-width: 43ch; color: var(--showcase-muted); font-size: 14px; line-height: 1.5; }
+    .note-captions p { margin: 0; }
+    #note-sketch:checked ~ .note-captions .sketch,
+    #note-detail:checked ~ .note-captions .detail,
+    #note-store:checked ~ .note-captions .store { display: block; animation: ink-in .4s ease; }
+    @keyframes ink-in { from { opacity: 0; } to { opacity: 1; } }
+    .home-work-list--text .home-work-project { display: block; padding-block: clamp(28px, 3.4vw, 50px); }
+    .home-work-copy h3 em { display: block; font-size: .55em; margin-top: 10px; letter-spacing: -.02em; }
+    .home-work-copy .text-link { margin-top: 8px; line-height: 1.6; }
+    .studio-diary { max-width: 65ch; margin-bottom: 30px; }
+    .studio-diary summary { cursor: pointer; padding: 14px 0; font-size: 18px; font-weight: 500; }
+    .studio-diary p { color: var(--muted); line-height: 1.75; }
+    .studio-diary details { border-top: 1px solid var(--line); }
+    .studio-diary details:last-child { border-bottom: 1px solid var(--line); }
+    .studio-notes { background: var(--paper); }
+    .studio-notes .studio-path-grid a { background: var(--cream); }
+    @media (min-width: 901px) {
+      .home-work-list--text .home-work-copy { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6%; align-items: start; }
+      .home-work-copy h3 { grid-row: 2 / 4; margin: 0; }
+      .home-work-copy > p:not(.home-work-type) { grid-column: 2; grid-row: 1 / 3; margin-bottom: 10px; }
+      .home-work-copy > .text-link, .home-work-copy > .home-work-links { grid-column: 2; grid-row: 3; justify-self: start; }
+    }
+    @media (max-width: 900px) {
+      .studio-banner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+      .studio-banner-copy h1 { max-width: 15ch; }
+      .design-note { width: 100%; }
+      .note-captions { min-height: 4.5em; }
+    }
+    @media (max-width: 560px) {
+      .studio-banner-copy .button { padding-inline: 11px; letter-spacing: .07em; }
+      .design-note label { padding: 0 10px; }
+      .design-note legend { letter-spacing: .1em; }
+      .studio-banner-copy .hero-actions { margin-top: 24px; }
+    }
+    @media (max-width: 356px) {
+      .studio-banner-copy .button { width: 100%; }
+      .design-note legend { font-size: 9px; }
     }
   </style>
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body id="top">
   <header class="nav-wrap">
@@ -64,44 +170,141 @@
 
   <main>
     <section id="home" class="hero hero-showcase studio-hero">
-      <div class="container studio-banner studio-banner--text">
+      <div class="container studio-banner">
         <div class="studio-banner-copy">
           <p class="eyebrow"><span></span> SHOPIFY DEVELOPER · JAIPUR</p>
-          <h1>Shopify development <em>for small brands.</em></h1>
-          <p class="hero-text">I build Shopify stores for brands ready to sell online and improve existing stores that need a better shopping experience.</p>
+          <h1>It’s never just<br>a website, <em>is it?</em></h1>
+          <p class="hero-text">It’s the name you spent weeks deciding on. The products you’ve poured yourself into. The little business you’re hoping will become something bigger someday.</p>
+          <p class="hero-text">I’m Kanchan, a Shopify developer based in Jaipur. I design and build online stores for people who care deeply about what they’re creating.</p>
+          <p class="studio-banner-note">I’m one of them, too.
+            <svg aria-hidden="true" viewBox="0 0 140 12"><path d="M2 9 Q65 -1 138 4 Q107 4 86 8" pathLength="1" fill="none" stroke="currentColor" stroke-linecap="round"/></svg>
+          </p>
           <div class="hero-actions">
-            <a class="button button-ghost" href="/work/">EXPLORE OUR WORK <span aria-hidden="true">↗</span></a>
-            <a class="button button-dark" href="/contact/">LET’S TALK ABOUT YOUR STORE <span aria-hidden="true">↗</span></a>
+            <a class="button button-dark" href="#work">EXPLORE MY WORK <span aria-hidden="true">↓</span></a>
+            <a class="button button-ghost" href="/contact/">TELL ME ABOUT YOURS <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="studio-banner-note">From a first idea to the finer details.</p>
+        </div>
+
+        <fieldset class="design-note">
+          <legend>Design note <span>Haaye Jhumka · Concept</span></legend>
+          <h2>“Will they brush my shoulders?”</h2>
+          <input id="note-sketch" type="radio" name="view" checked aria-describedby="sketch-caption">
+          <label for="note-sketch">Sketch</label>
+          <input id="note-detail" type="radio" name="view" aria-describedby="detail-caption">
+          <label for="note-detail">Detail</label>
+          <input id="note-store" type="radio" name="view" aria-describedby="store-caption">
+          <label for="note-store">Storefront</label>
+
+          <svg class="drawing" viewBox="0 0 420 260" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <linearGradient id="brass" x2="100%" y2="28%">
+                <stop stop-color="#b27f46"/><stop offset=".34" stop-color="#ffe9af"/>
+                <stop offset=".68" stop-color="#c6945c"/><stop offset="1" stop-color="#f9d99d"/>
+              </linearGradient>
+              <radialGradient id="pearl" cx=".32" cy=".24" r=".78">
+                <stop stop-color="white"/><stop offset=".66" stop-color="#fcf0d9"/><stop offset="1" stop-color="#c0a27a"/>
+              </radialGradient>
+              <path id="petal" d="M0-11 Q-16-22 0-34 Q16-22 0-11Z"/>
+              <g id="drop"><path d="M0 0v8"/><circle cy="15" r="7"/></g>
+              <path id="star" d="M0-12 Q1-1 9 0 Q1 1 0 12 Q-1 1-9 0 Q-1-1 0-12Z"/>
+            </defs>
+            <g class="guides" stroke-width=".9">
+              <circle cx="210" cy="130" r="108"/><circle cx="210" cy="130" r="115" stroke-dasharray="2 6"/>
+              <path d="M43 57H377 M43 202H377 M210 5V255 M137 40V231 M283 40V231" stroke-dasharray="6 5"/>
+              <path d="M90 125h12m-6-6v12M318 125h12m-6-6v12M130 202h14m-7-7v14"/>
+            </g>
+            <g class="size">
+              <path d="M238 21H313 M273 232H313 M303 21V232 M299 29l4-8 4 8 M299 224l4 8 4-8" stroke-width="1"/>
+              <g stroke="none" fill="currentColor" font-family="inherit" font-size="16">
+                <text x="320" y="28">Stud</text><text x="320" y="236">Pearl</text>
+              </g>
+            </g>
+            <g class="worn">
+              <rect x="86" y="12" width="248" height="232" fill="var(--cream)" stroke="var(--line)"/>
+              <path d="M135 13C124 43 151 45 116 79Q110 86 130 89L126 103L132 108L126 113C134 119 122 142 144 142L165 138Q184 134 196 120M165 139Q184 197 152 243"/>
+              <path d="M241 104Q238 176 264 187Q321 204 333 225M207 75C211 43 246 42 244 67Q244 83 232 99Q222 107 217 94M218 76C217 56 241 54 233 70L226 79Q233 85 223 88"/>
+              <path d="M168 13Q153 48 206 64M177 13Q172 37 208 55M201 13C215 39 272 39 255 89Q245 119 261 146M221 13Q294 40 269 95Q256 118 276 143M255 13Q311 49 283 97Q270 117 296 132M141 62l9 2 8-2M128 108h11"/>
+              <g stroke="none" fill="currentColor"><circle cx="199" cy="230" r="2"/><circle cx="210" cy="230" r="3"/><circle cx="221" cy="230" r="2"/></g>
+            </g>
+            <g class="jewel">
+              <g transform="translate(210 55)">
+                <use class="metal" href="#petal"/><use class="metal" href="#petal" transform="rotate(45)"/><use class="metal" href="#petal" transform="rotate(90)"/>
+                <use class="metal" href="#petal" transform="rotate(135)"/><use class="metal" href="#petal" transform="rotate(180)"/><use class="metal" href="#petal" transform="rotate(225)"/>
+                <use class="metal" href="#petal" transform="rotate(270)"/><use class="metal" href="#petal" transform="rotate(315)"/>
+                <circle class="metal" r="14"/><circle class="pearl" r="10"/><circle cy="40" r="6"/>
+              </g>
+              <path class="metal contour" pathLength="1" d="M138 193C141 147 166 108 210 104C254 108 279 147 282 193Q211 213 138 193Z"/>
+              <path d="M147 154Q210 171 273 154M143 165Q210 182 277 165M150 149Q210 166 270 149M161 152Q164 119 210 104Q256 119 259 152M181 156Q184 119 210 104Q236 119 239 156M210 104V157"/>
+              <path class="metal" d="M137 186Q210 206 283 186Q292 194 283 201Q210 221 137 201Q128 194 137 186Z"/>
+              <path d="M138 193Q210 213 282 193M144 166Q147 194 163 170Q170 199 186 173Q197 202 210 174Q223 202 234 173Q250 199 257 170Q273 194 276 166"/>
+              <g stroke-dasharray="1 6" stroke-width="3"><path d="M150 160Q210 175 270 160"/></g>
+              <use class="pearl" href="#drop" x="138" y="201"/><use class="pearl" href="#drop" x="156" y="205"/><use class="pearl" href="#drop" x="174" y="208"/>
+              <use class="pearl" href="#drop" x="192" y="210"/><use class="pearl" href="#drop" x="210" y="211"/><use class="pearl" href="#drop" x="228" y="210"/>
+              <use class="pearl" href="#drop" x="246" y="208"/><use class="pearl" href="#drop" x="264" y="205"/><use class="pearl" href="#drop" x="282" y="201"/>
+            </g>
+            <use href="#star" x="65" y="129"/><use href="#star" x="360" y="80"/>
+            <use href="#star" transform="translate(344 99) scale(.55)"/>
+          </svg>
+          <div class="note-captions" aria-live="polite">
+            <p class="sketch" id="sketch-caption">A close-up shows every pearl. It still leaves me guessing how low the jhumkas will hang.</p>
+            <p class="detail" id="detail-caption">I’d show the length from the stud to the last pearl, so you could compare it with a pair you own.</p>
+            <p class="store" id="store-caption">I’d put a photo of someone wearing the pair right after the close-up. One swipe shows where they fall.</p>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section id="work" class="work section home-work" aria-labelledby="home-work-title">
+      <div class="container">
+        <div class="work-head reveal">
+          <h2 id="home-work-title">Some thoughts became <em>websites.</em></h2>
+          <a class="text-link" href="/work/">VIEW ALL WORK <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="home-work-list home-work-list--text">
+          <article class="home-work-project reveal">
+            <div class="home-work-copy">
+              <p class="home-work-type">SHOPIFY HORIZON REDESIGN PREVIEW</p>
+              <h3>Jai Jagdamba <em>The Open Wardrobe</em></h3>
+              <p>My brother sells shirts in Jaipur. I wanted to keep the fun of pulling a few prints off the rack and comparing them. Open the wardrobe, pick a shirt and try another print.</p>
+              <a class="text-link" href="/casestudy/jai-jagdamba/">OPEN THE WARDROBE <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="home-work-project reveal">
+            <div class="home-work-copy">
+              <p class="home-work-type">INDEPENDENT SHOPIFY CONCEPT</p>
+              <h3>Haaye Jhumka <em>From collection to product</em></h3>
+              <p>Sometimes you buy the earrings first and figure out the outfit later. I designed this shop so you can start with a mood, find a style and take a closer look at the Chandni Pearl pair.</p>
+              <div class="home-work-links">
+                <a class="text-link" href="/casestudy/storefront/">EXPLORE THE STOREFRONT <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="/casestudy/product-page/">SEE THE PRODUCT PAGE <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="home-work-project reveal">
+            <div class="home-work-copy">
+              <p class="home-work-type">INDEPENDENT SHOPIFY CONCEPT</p>
+              <h3>The Shree Edit</h3>
+              <p>What would I want to see first on my phone? For this fashion concept, I put the collection front and centre and gave shoppers a direct way to explore it.</p>
+              <a class="text-link" href="/casestudy/design-to-shopify/">EXPLORE THE FASHION STOREFRONT <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="about" class="about section">
-      <div class="container two-col">
-        <div class="section-intro reveal">
-          <p class="eyebrow"><span></span> SOUND FAMILIAR?</p>
-          <h2>You’ve got the business.<br><em>We’ve got the digital part.</em></h2>
-        </div>
-        <div class="about-copy reveal">
-          <p class="lead">Maybe you’re selling through Instagram and managing every order in DMs. Maybe your Shopify store no longer looks like your brand.</p>
-          <p>Or maybe you’re starting from scratch and don’t know what you need yet. That’s where KANC Studio comes in.</p>
-          <a class="text-link" href="/about/">MEET THE STUDIO <span>↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="studio-paths section" aria-labelledby="path-heading"><div class="container"><p class="eyebrow"><span></span> PICK YOUR STARTING POINT</p><h2 id="path-heading">Where are you <em>right now?</em></h2><div class="studio-path-grid">
-      <a href="/contact/?service=Shopify%20store%20setup"><small>01 / THE FIRST STORE</small><strong>I sell through Instagram or WhatsApp.</strong><span>Let’s give your products a home ↗</span></a>
-      <a href="/contact/?service=Shopify%20redesigns"><small>02 / THE MAKEOVER</small><strong>My Shopify store needs a refresh.</strong><span>Let’s rethink it ↗</span></a>
-      <a href="/contact/?service=Shopify%20theme%20customization"><small>03 / THE THEME EDIT</small><strong>I need help fixing a part of my store.</strong><span>Let’s look at the details ↗</span></a>
+    <section class="studio-paths section" aria-labelledby="path-heading"><div class="container"><p class="eyebrow"><span></span> WORKING TOGETHER</p><h2 id="path-heading">Where are you <em>right now?</em></h2><div class="studio-path-grid">
+      <a href="/contact/?service=Shopify%20store%20setup"><small>01 / THE FIRST STORE</small><strong>I sell through Instagram or WhatsApp.</strong><span>Ask about a first store ↗</span></a>
+      <a href="/contact/?service=Shopify%20redesigns"><small>02 / THE MAKEOVER</small><strong>My Shopify store needs a refresh.</strong><span>Discuss a redesign ↗</span></a>
+      <a href="/contact/?service=Shopify%20theme%20customization"><small>03 / THE THEME EDIT</small><strong>I need help fixing a part of my store.</strong><span>Tell me what needs fixing ↗</span></a>
     </div></div></section>
 
     <section id="services" class="services section section-dark">
       <div class="container">
         <div class="section-heading reveal">
-          <p class="eyebrow light"><span></span> WHAT WE DO</p>
+          <p class="eyebrow light"><span></span> WHAT I DO</p>
           <h2>Build, refresh or fine-tune <em>your Shopify store.</em></h2>
         </div>
 
@@ -128,64 +331,53 @@
       </div>
     </section>
 
-    <section id="work" class="work section home-work" aria-labelledby="home-work-title">
-      <div class="container">
-        <div class="work-head reveal">
-          <h2 id="home-work-title">Good ideas, <em>made clickable.</em></h2>
-          <a class="text-link" href="/work/">VIEW ALL WORK <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <div class="home-work-list home-work-list--text">
-          <article class="home-work-project reveal">
-            <div class="home-work-copy">
-              <p class="home-work-type">SHOPIFY HORIZON REDESIGN PREVIEW</p>
-              <h3>Jai Jagdamba <em>The Open Wardrobe</em></h3>
-              <p>What if shopping online felt like opening your wardrobe? For this Jaipur menswear redesign preview, we built opening doors, shoppable shirts and a five-print lookbook.</p>
-              <a class="text-link" href="/casestudy/jai-jagdamba/">TRY THE WARDROBE &amp; SEE THE REDESIGN <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="home-work-project reveal">
-            <div class="home-work-copy">
-              <p class="home-work-type">INDEPENDENT SHOPIFY CONCEPT</p>
-              <h3>Haaye Jhumka <em>From collection to product</em></h3>
-              <p>Choosing jhumkas is a whole mood. This independent concept brings that feeling online, from finding a favourite style to exploring the details of a Chandni Pearl pair.</p>
-              <div class="home-work-links">
-                <a class="text-link" href="/casestudy/storefront/">EXPLORE THE STOREFRONT <span aria-hidden="true">↗</span></a>
-                <a class="text-link" href="/casestudy/product-page/">SEE THE PRODUCT PAGE <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </article>
-
-          <article class="home-work-project reveal">
-            <div class="home-work-copy">
-              <p class="home-work-type">INDEPENDENT SHOPIFY CONCEPT</p>
-              <h3>The Shree Edit</h3>
-              <a class="text-link" href="/casestudy/design-to-shopify/">EXPLORE THE FASHION STOREFRONT <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="about section studio-founder" aria-labelledby="founder-heading">
+    <section id="about" class="about section studio-founder" aria-labelledby="founder-heading">
       <div class="container two-col">
-        <div class="section-intro reveal"><p class="eyebrow"><span></span> A LITTLE PERSONAL</p><h2 id="founder-heading">Hi, I’m Kanchan.<br><em>The human behind the pixels.</em></h2></div>
-        <div class="about-copy reveal"><p class="lead">I’m a developer who loves design, the little details and figuring out how things work.</p><p>KANC Studio is where I bring those interests together. When you reach out, you’re speaking directly to the person who will work on your project.</p><a class="text-link" href="/about/">GET TO KNOW ME <span>↗</span></a><p class="studio-signature">Kanchan<span> / Founder &amp; creative developer</span></p></div>
+        <div class="section-intro reveal">
+          <p class="eyebrow"><span></span> A LITTLE ABOUT ME</p>
+          <h2 id="founder-heading">I overthink <em>the little things.</em></h2>
+        </div>
+        <div class="about-copy reveal">
+          <p class="lead">Occasionally, it comes in handy.</p>
+          <p>When I’m working on a shop, I want to know which question you’ve already answered five times in your DMs today. Sometimes the answer belongs right beside the size picker.</p>
+          <p>When you write to KANC Studio, you’re talking to me. I’m the one who’ll sketch the idea, write the code and walk you through your store.</p>
+          <a class="text-link" href="/about/">GET TO KNOW ME <span aria-hidden="true">↗</span></a>
+          <p class="studio-signature">Kanchan<span>Founder &amp; Shopify developer</span></p>
+        </div>
       </div>
     </section>
 
-    <section class="studio-notes section"><div class="container"><p class="eyebrow"><span></span> THE STUDIO NOTEBOOK</p><h2>Good things start <em>with curiosity.</em></h2><div class="studio-path-grid">
-      <a href="/process/"><small>01 / BEHIND THE DESIGN</small><strong>How an idea becomes a website.</strong><span>See how we work ↗</span></a>
-      <a href="/casestudy/jai-jagdamba/#jj-compare-heading"><small>02 / THE DIGITAL MAKEOVER</small><strong>Same shirts. A different shopping experience.</strong><span>Compare the layouts ↗</span></a>
-      <a href="/journal/"><small>03 / STUDIO JOURNAL</small><strong>Things worth knowing before building a website.</strong><span>Read the notes ↗</span></a>
-    </div></div></section>
+    <section id="diary" class="studio-notes section" aria-labelledby="diary-heading">
+      <div class="container">
+        <p class="eyebrow"><span></span> NOTES FROM JAIPUR</p>
+        <h2 id="diary-heading">The Studio <em>Diary</em></h2>
+        <div class="studio-diary">
+          <details>
+            <summary>Why I kept rewriting the first line</summary>
+            <p>I could explain what I do in a sentence. I build Shopify stores. The bit I kept getting stuck on was how to introduce KANC.</p>
+            <p>I’d look at the homepage, see all the sections in the right places and still think, “This doesn’t quite feel like me.”</p>
+            <p>Then I started talking about how much I wanted KANC to grow into its own identity. And I wondered how many other people felt exactly that way about their businesses.</p>
+          </details>
+          <details>
+            <summary>Where the wardrobe came from</summary>
+            <p>There’s a difference between scrolling past a shirt and picking one out. While working on a redesign for my brother’s shop, I kept thinking about that second part.</p>
+            <p>That’s how the opening doors came in. My favourite part happens just after that, when you can pick a print and see the shirt move on its hanger.</p>
+            <a class="text-link" href="/casestudy/jai-jagdamba/">TRY IT YOURSELF <span aria-hidden="true">↗</span></a>
+          </details>
+        </div>
+        <div class="studio-path-grid">
+          <a href="/process/"><small>01 / BEHIND THE DESIGN</small><strong>How an idea becomes a website.</strong><span>See how I work ↗</span></a>
+          <a href="/casestudy/jai-jagdamba/#jj-compare-heading"><small>02 / THE DIGITAL MAKEOVER</small><strong>Same shirts. A different shopping experience.</strong><span>Compare the layouts ↗</span></a>
+          <a href="/journal/"><small>03 / STUDIO JOURNAL</small><strong>Things worth knowing before building a website.</strong><span>Read the guides ↗</span></a>
+        </div>
+      </div>
+    </section>
 
     <section id="contact" class="contact section-dark">
       <div class="container contact-inner reveal">
-        <p class="eyebrow light"><span></span> HAVE A PROJECT IN MIND?</p>
-        <h2>So, what are <em>you building?</em></h2>
-        <p>A little idea? A growing business? A Shopify store that needs some love? You don’t need a perfect brief to say hello.</p>
+        <p class="eyebrow light"><span></span> ENOUGH ABOUT ME</p>
+        <h2>Tell me about <em>yours.</em></h2>
+        <p>How did it begin? What do you hope it becomes? A link to your shop and a few unfinished thoughts are a lovely place to start.</p>
         <a class="contact-button" href="/contact/">SAY HELLO <span>↗</span></a>
       </div>
     </section>
