@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 78" aria-hidden="true" fill="none" stroke="#c5aa89" stroke-linecap="round" stroke-linejoin="round">
+            <defs>
+              <g id="arch">
+                <path d="M0 16V5Q4 4 5 0Q6 4 10 5V16M2 15V9Q5 3 8 9V15M5 7V15M-1 16H11"/>
+              </g>
+              <g id="jharokha">
+                <path d="M1 11Q0 5 10 3Q20 5 19 11M10 0V3M-1 11H21L19 14H1ZM2 14V34H18V14"/>
+                <use href="#arch" x="5" y="16"/>
+              </g>
+              <g id="palace-wing">
+                <use href="#arch" x="2" y="47"/><use href="#arch" x="16" y="47"/><use href="#arch" x="30" y="47"/>
+                <use href="#arch" x="44" y="47"/><use href="#arch" x="58" y="47"/><use href="#arch" x="72" y="47"/>
+                <use href="#jharokha" x="33" y="11"/><use href="#jharokha" x="62" y="11"/>
+                <path d="M2 45H85M54 45V29H62M54 32H62M0 64H85M2 68H85M3 68V74M18 68V74M33 68V74M48 68V74M63 68V74M78 68V74"/>
+              </g>
+            </defs>
+            <g transform="translate(30 0)"><use href="#palace-wing"/><use href="#palace-wing" transform="translate(170 0) scale(-1 1)"/>
+              <use href="#jharokha" x="75" y="1"/><use href="#arch" x="80" y="47"/>
+              <path d="M83 35V45H87V35M74 35H96M-26 74H194M-13 70V57H0M170 70V55H182V70"/>
+              <circle cx="12" cy="27" r="10"/><path d="M156 12q3-2 6 2q2-5 6-4M168 23q3-2 6 2q2-5 6-4"/>
+            </g>
+          </svg>

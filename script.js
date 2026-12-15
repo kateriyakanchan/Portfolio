@@ -5,6 +5,8 @@ if (window.location.pathname === '/index.html') {
 const nav = document.querySelector('.nav');
 const toggle = document.querySelector('.menu-toggle');
 const main = document.querySelector('main');
+const backToTop = document.querySelector('[data-page-top]');
+if (backToTop) backToTop.href = location.pathname + location.search + '#top';
 
 if (main) {
   main.id = 'main-content';
@@ -103,12 +105,12 @@ inquiryForm?.addEventListener('submit', async (event) => {
 
     inquiryForm.reset();
     status.dataset.state = 'success';
-    status.textContent = 'Thanks! Your inquiry has been sent. We’ll get back to you soon.';
+    status.textContent = 'Thanks for writing. I’ll read your note and get back to you.';
   } catch (error) {
     status.dataset.state = 'error';
     status.textContent = error instanceof Error
-      ? `We couldn’t send your inquiry. ${error.message}`
-      : 'We couldn’t send your inquiry. Please try again in a moment.';
+      ? `Your note couldn’t be sent. ${error.message}`
+      : 'Your note couldn’t be sent. Please try again in a moment.';
   } finally {
     submitButton.disabled = false;
     submitButton.innerHTML = originalButtonContent;
