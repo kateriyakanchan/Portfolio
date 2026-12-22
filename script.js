@@ -24,26 +24,9 @@ document.querySelectorAll('.nav-links a').forEach(link => {
   }
 });
 
-const themeToggle = document.createElement('button');
-themeToggle.className = 'theme-toggle';
-themeToggle.type = 'button';
-themeToggle.setAttribute('aria-label', 'Switch to dark mode');
-(nav || document.body).append(themeToggle);
-
-const setTheme = (isDark) => {
-  document.body.classList.toggle('dark-mode', isDark);
-  themeToggle.textContent = isDark ? '☼' : '☾';
-  themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-  themeToggle.title = isDark ? 'Switch to light mode' : 'Switch to dark mode';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#171819' : '#f4f0e9');
-  try { localStorage.setItem('kanchan-theme', isDark ? 'dark' : 'light'); } catch {}
-};
-
-let savedTheme = false;
-try { savedTheme = localStorage.getItem('kanchan-theme') === 'dark'; } catch {}
-setTheme(savedTheme);
-themeToggle.addEventListener('click', () => setTheme(!document.body.classList.contains('dark-mode')));
-
+// KANC Studio uses a single editorial dark theme for now.
+document.body.classList.add('dark-mode');
+document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#171819');
 toggle?.setAttribute('aria-controls', 'site-navigation');
 document.querySelector('.nav-links')?.setAttribute('id', 'site-navigation');
 
