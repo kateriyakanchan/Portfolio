@@ -152,7 +152,16 @@
       .studio-banner-copy .button { width: 100%; }
       .design-note legend { font-size: 9px; }
     }
-  </style>
+  .kanc-process .kanc-panel {display:none}
+#kanc-think:checked ~ .drawing .think, #kanc-think:checked ~ .note-captions .think {display:block;animation:ink-in .45s ease}
+#kanc-design:checked ~ .drawing .design, #kanc-design:checked ~ .note-captions .design {display:block;animation:ink-in .45s ease}
+#kanc-build:checked ~ .drawing .build, #kanc-build:checked ~ .note-captions .build {display:block;animation:ink-in .45s ease}
+#kanc-refine:checked ~ .drawing .refine, #kanc-refine:checked ~ .note-captions .refine {display:block;animation:ink-in .45s ease}
+.kanc-process .kanc-colophon {display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px;color:var(--showcase-muted);font-size:11px}
+.kanc-process .note-captions {min-height:4.6em}
+@media(max-width:400px){.kanc-process label{padding-inline:8px}.kanc-process legend{font-size:9px;letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){.kanc-process *{animation:none!important;transition:none!important}}
+</style>
   <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body id="top">
@@ -187,72 +196,17 @@
           </div>
         </div>
 
-        <fieldset class="design-note">
-          <legend>Design note <span>Haaye Jhumka · Concept</span></legend>
-          <h2>“Will they brush my shoulders?”</h2>
-          <input id="note-sketch" type="radio" name="view" checked aria-describedby="sketch-caption">
-          <label for="note-sketch">Sketch</label>
-          <input id="note-detail" type="radio" name="view" aria-describedby="detail-caption">
-          <label for="note-detail">Detail</label>
-          <input id="note-store" type="radio" name="view" aria-describedby="store-caption">
-          <label for="note-store">Storefront</label>
-
-          <svg class="drawing" viewBox="0 0 420 260" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-            <defs>
-              <linearGradient id="brass" x2="100%" y2="28%">
-                <stop stop-color="#b27f46"/><stop offset=".34" stop-color="#ffe9af"/>
-                <stop offset=".68" stop-color="#c6945c"/><stop offset="1" stop-color="#f9d99d"/>
-              </linearGradient>
-              <radialGradient id="pearl" cx=".32" cy=".24" r=".78">
-                <stop stop-color="white"/><stop offset=".66" stop-color="#fcf0d9"/><stop offset="1" stop-color="#c0a27a"/>
-              </radialGradient>
-              <path id="petal" d="M0-11 Q-16-22 0-34 Q16-22 0-11Z"/>
-              <g id="drop"><path d="M0 0v8"/><circle cy="15" r="7"/></g>
-              <path id="star" d="M0-12 Q1-1 9 0 Q1 1 0 12 Q-1 1-9 0 Q-1-1 0-12Z"/>
-            </defs>
-            <g class="guides" stroke-width=".9">
-              <circle cx="210" cy="130" r="108"/><circle cx="210" cy="130" r="115" stroke-dasharray="2 6"/>
-              <path d="M43 57H377 M43 202H377 M210 5V255 M137 40V231 M283 40V231" stroke-dasharray="6 5"/>
-              <path d="M90 125h12m-6-6v12M318 125h12m-6-6v12M130 202h14m-7-7v14"/>
-            </g>
-            <g class="size">
-              <path d="M238 21H313 M273 232H313 M303 21V232 M299 29l4-8 4 8 M299 224l4 8 4-8" stroke-width="1"/>
-              <g stroke="none" fill="currentColor" font-family="inherit" font-size="16">
-                <text x="320" y="28">Stud</text><text x="320" y="236">Pearl</text>
-              </g>
-            </g>
-            <g class="worn">
-              <rect x="86" y="12" width="248" height="232" fill="var(--cream)" stroke="var(--line)"/>
-              <path d="M135 13C124 43 151 45 116 79Q110 86 130 89L126 103L132 108L126 113C134 119 122 142 144 142L165 138Q184 134 196 120M165 139Q184 197 152 243"/>
-              <path d="M241 104Q238 176 264 187Q321 204 333 225M207 75C211 43 246 42 244 67Q244 83 232 99Q222 107 217 94M218 76C217 56 241 54 233 70L226 79Q233 85 223 88"/>
-              <path d="M168 13Q153 48 206 64M177 13Q172 37 208 55M201 13C215 39 272 39 255 89Q245 119 261 146M221 13Q294 40 269 95Q256 118 276 143M255 13Q311 49 283 97Q270 117 296 132M141 62l9 2 8-2M128 108h11"/>
-              <g stroke="none" fill="currentColor"><circle cx="199" cy="230" r="2"/><circle cx="210" cy="230" r="3"/><circle cx="221" cy="230" r="2"/></g>
-            </g>
-            <g class="jewel">
-              <g transform="translate(210 55)">
-                <use class="metal" href="#petal"/><use class="metal" href="#petal" transform="rotate(45)"/><use class="metal" href="#petal" transform="rotate(90)"/>
-                <use class="metal" href="#petal" transform="rotate(135)"/><use class="metal" href="#petal" transform="rotate(180)"/><use class="metal" href="#petal" transform="rotate(225)"/>
-                <use class="metal" href="#petal" transform="rotate(270)"/><use class="metal" href="#petal" transform="rotate(315)"/>
-                <circle class="metal" r="14"/><circle class="pearl" r="10"/><circle cy="40" r="6"/>
-              </g>
-              <path class="metal contour" pathLength="1" d="M138 193C141 147 166 108 210 104C254 108 279 147 282 193Q211 213 138 193Z"/>
-              <path d="M147 154Q210 171 273 154M143 165Q210 182 277 165M150 149Q210 166 270 149M161 152Q164 119 210 104Q256 119 259 152M181 156Q184 119 210 104Q236 119 239 156M210 104V157"/>
-              <path class="metal" d="M137 186Q210 206 283 186Q292 194 283 201Q210 221 137 201Q128 194 137 186Z"/>
-              <path d="M138 193Q210 213 282 193M144 166Q147 194 163 170Q170 199 186 173Q197 202 210 174Q223 202 234 173Q250 199 257 170Q273 194 276 166"/>
-              <g stroke-dasharray="1 6" stroke-width="3"><path d="M150 160Q210 175 270 160"/></g>
-              <use class="pearl" href="#drop" x="138" y="201"/><use class="pearl" href="#drop" x="156" y="205"/><use class="pearl" href="#drop" x="174" y="208"/>
-              <use class="pearl" href="#drop" x="192" y="210"/><use class="pearl" href="#drop" x="210" y="211"/><use class="pearl" href="#drop" x="228" y="210"/>
-              <use class="pearl" href="#drop" x="246" y="208"/><use class="pearl" href="#drop" x="264" y="205"/><use class="pearl" href="#drop" x="282" y="201"/>
-            </g>
-            <use href="#star" x="65" y="129"/><use href="#star" x="360" y="80"/>
-            <use href="#star" transform="translate(344 99) scale(.55)"/>
-          </svg>
-          <div class="note-captions" aria-live="polite">
-            <p class="sketch" id="sketch-caption">A close-up shows every pearl. It still leaves me guessing how low the jhumkas will hang.</p>
-            <p class="detail" id="detail-caption">I’d show the length from the stud to the last pearl, so you could compare it with a pair you own.</p>
-            <p class="store" id="store-caption">I’d put a photo of someone wearing the pair right after the close-up. One swipe shows where they fall.</p>
-          </div>
-        </fieldset>
+        <fieldset class="design-note kanc-process">
+<legend>The KANC process <span>Fig. 01 — In the making</span></legend>
+<h2>Nothing here is accidental.</h2>
+<input id="kanc-think" type="radio" name="kanc-stage" checked aria-describedby="kanc-caption-think"><label for="kanc-think">Think</label>
+<input id="kanc-design" type="radio" name="kanc-stage"  aria-describedby="kanc-caption-design"><label for="kanc-design">Design</label>
+<input id="kanc-build" type="radio" name="kanc-stage"  aria-describedby="kanc-caption-build"><label for="kanc-build">Build</label>
+<input id="kanc-refine" type="radio" name="kanc-stage"  aria-describedby="kanc-caption-refine"><label for="kanc-refine">Refine</label>
+<svg class="drawing" viewBox="0 0 420 260" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><defs><pattern id="kanc-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="currentColor" opacity=".08"/></pattern></defs><rect width="420" height="260" fill="url(#kanc-grid)" stroke="none"/><g opacity=".25" stroke-dasharray="4 5"><circle cx="210" cy="130" r="115"/><path d="M210 5V255M20 130H400"/></g><g class="kanc-panel think"><g transform="rotate(-6 210 130)"><rect x="121" y="45" width="178" height="167" fill="none"/><path d="M133 59H286M133 191H286" opacity=".35"/><text x="141" y="83" font-size="15" fill="currentColor" stroke="none" font-family="Georgia" font-style="italic">It begins with...</text><text x="141" y="117" font-size="32" fill="currentColor" stroke="none" font-family="Georgia">an idea.</text><path d="M141 124Q192 130 239 122"/><text x="141" y="150" font-size="12" fill="currentColor" stroke="none" >Who is it for?</text><text x="141" y="171" font-size="12" fill="currentColor" stroke="none" >How should it feel?</text></g><path d="M298 65Q330 30 362 46"/><text x="310" y="29" font-size="12" fill="currentColor" stroke="none" font-style="italic">ask why.</text><text x="28" y="236" font-size="13" fill="currentColor" stroke="none" font-style="italic">people before pixels.</text></g><g class="kanc-panel design"><rect x="76" y="35" width="260" height="176" rx="4" fill="none" stroke="currentColor"/><g color="inherit" stroke="currentColor"><path d="M76 55H336"/><circle cx="87" cy="45" r="2"/><circle cx="96" cy="45" r="2"/><circle cx="105" cy="45" r="2"/><text x="91" y="73" font-size="9" fill="currentColor" stroke="none" letter-spacing="2">YOUR BRAND.</text><text x="91" y="105" font-size="21" fill="currentColor" stroke="none" font-family="Georgia">Made with</text><text x="91" y="130" font-size="23" fill="currentColor" stroke="none" font-family="Georgia" font-style="italic">intention.</text><rect x="91" y="143" width="77" height="15" fill="none"/><rect x="222" y="82" width="98" height="77" fill="none"/><path d="M222 82L320 159M320 82L222 159" opacity=".35"/><rect x="91" y="173" width="70" height="24" fill="none"/><rect x="170" y="173" width="70" height="24" fill="none"/><rect x="249" y="173" width="70" height="24" fill="none"/></g><path d="M76 100L35 81M336 148L380 166"/><text x="9" y="72" font-size="11" fill="currentColor" stroke="none" font-style="italic">clarity.</text><text x="344" y="181" font-size="11" fill="currentColor" stroke="none" font-style="italic">balance.</text></g><g class="kanc-panel build"><rect x="76" y="35" width="260" height="176" rx="4" fill="#e9e0d2" stroke="currentColor"/><g color="#40362d" stroke="currentColor"><path d="M76 55H336"/><circle cx="87" cy="45" r="2"/><circle cx="96" cy="45" r="2"/><circle cx="105" cy="45" r="2"/><text x="91" y="73" font-size="9" fill="currentColor" stroke="none" letter-spacing="2">YOUR BRAND.</text><text x="91" y="105" font-size="21" fill="currentColor" stroke="none" font-family="Georgia">Made with</text><text x="91" y="130" font-size="23" fill="currentColor" stroke="none" font-family="Georgia" font-style="italic">intention.</text><rect x="91" y="143" width="77" height="15" fill="none"/><rect x="222" y="82" width="98" height="77" fill="#b7a58d"/><path d="M222 82L320 159M320 82L222 159" opacity=".35"/><rect x="91" y="173" width="70" height="24" fill="#c9baa5"/><rect x="170" y="173" width="70" height="24" fill="#c9baa5"/><rect x="249" y="173" width="70" height="24" fill="#c9baa5"/></g><rect x="230" y="177" width="170" height="67" rx="3" fill="#292622" stroke="#b9ad9a"/><g color="#e9dfd0" font-family="monospace"><text x="241" y="195" font-size="11" fill="currentColor" stroke="none" >section.settings</text><text x="241" y="212" font-size="11" fill="currentColor" stroke="none" >responsive: true</text><text x="241" y="229" font-size="11" fill="currentColor" stroke="none" >ready to grow.</text></g></g><g class="kanc-panel refine"><rect x="76" y="35" width="260" height="176" rx="4" fill="#e9e0d2" stroke="currentColor"/><g color="#40362d" stroke="currentColor"><path d="M76 55H336"/><circle cx="87" cy="45" r="2"/><circle cx="96" cy="45" r="2"/><circle cx="105" cy="45" r="2"/><text x="91" y="73" font-size="9" fill="currentColor" stroke="none" letter-spacing="2">YOUR BRAND.</text><text x="91" y="105" font-size="21" fill="currentColor" stroke="none" font-family="Georgia">Made with</text><text x="91" y="130" font-size="23" fill="currentColor" stroke="none" font-family="Georgia" font-style="italic">intention.</text><rect x="91" y="143" width="77" height="15" fill="none"/><rect x="222" y="82" width="98" height="77" fill="#b7a58d"/><path d="M222 82L320 159M320 82L222 159" opacity=".35"/><rect x="91" y="173" width="70" height="24" fill="#c9baa5"/><rect x="170" y="173" width="70" height="24" fill="#c9baa5"/><rect x="249" y="173" width="70" height="24" fill="#c9baa5"/></g><rect x="282" y="106" width="77" height="137" rx="8" fill="#e9e0d2" stroke="#89745e" stroke-width="2"/><g color="#40362d" stroke="currentColor"><rect x="290" y="121" width="61" height="49" fill="#b7a58d"/><text x="291" y="185" font-size="10" fill="currentColor" stroke="none" font-family="Georgia">Made with</text><text x="291" y="198" font-size="12" fill="currentColor" stroke="none" font-family="Georgia" font-style="italic">intention.</text><rect x="291" y="208" width="59" height="12" fill="#40362d"/></g><text x="24" y="237" font-size="12" fill="currentColor" stroke="none" font-style="italic">Every screen matters.</text></g></svg>
+<div class="note-captions" aria-live="polite"><p class="think" id="kanc-caption-think">Before a single pixel, I get to know the person, the business and the bigger picture.</p><p class="design" id="kanc-caption-design">I turn ideas into a shopping experience that feels unmistakably like your brand.</p><p class="build" id="kanc-caption-build">Thoughtful design meets purposeful Shopify code. Beautiful is only half the job.</p><p class="refine" id="kanc-caption-refine">I test the little things, on every screen, and refine until they feel right.</p></div>
+<div class="kanc-colophon"><span>Built with feeling.</span><span>Refined with intention.</span></div>
+</fieldset>
       </div>
     </section>
 
