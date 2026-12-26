@@ -3,12 +3,33 @@
 const q=(s,p=document)=>p.querySelector(s);
 const menu=q('.menu'), nav=q('#nav');
 const toggle=open=>{nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE':'MENU'};
-menu.addEventListener('click',()=>{const open=!nav.classList.contains('open');toggle(open);if(open) q('a',nav).focus()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}});
+menu.addEventListener('click',()=>{const open=!nav.classList.contains('open');toggle(open);if(open) q('a',nav).focus({preventScroll:true})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus({preventScroll:true})}});
 document.addEventListener('click',e=>{if(!menu.contains(e.target)&&nav.classList.contains('open'))toggle(false)});
 document.addEventListener('focusin',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!menu.contains(e.target))toggle(false)});
 window.matchMedia('(max-width: 760px)').addEventListener('change',()=>toggle(false));
 document.querySelectorAll('.motif-toggle').forEach(button=>{const note=button.nextElementSibling;button.addEventListener('click',()=>{const expanded=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!expanded));note.hidden=expanded;button.querySelector('span').textContent=expanded?'+':'−';});});
+// Keep the reader's place in the contents, including when following a deep link.
+const parts=[...document.querySelectorAll('.contents li a')];
+if(parts.length){
+ const headings=parts.map(a=>document.getElementById(a.hash.slice(1)));
+ let previous=-1,queued=false;
+ function update(){
+  queued=false;
+  if(!parts[0].getClientRects().length)return;
+  const threshold=document.querySelector('.header').offsetHeight+32;
+  let current=-1;
+  headings.forEach((el,i)=>{if(el.getBoundingClientRect().top<=threshold)current=i});
+  if(current===previous)return;
+  if(previous>=0)parts[previous].removeAttribute('aria-current');
+  if(current>=0)parts[current].setAttribute('aria-current','location');
+  previous=current;
+ }
+ const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update)}};
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',schedule);
+ window.addEventListener('pageshow',schedule);
+}
 const anchor=()=>{
  if(location.pathname!=='/') return;
  if(location.hash==='#diary')location.replace('/journal/'+location.search);
@@ -17,15 +38,16 @@ const anchor=()=>{
 anchor();window.addEventListener('hashchange',anchor);
 const canvas=q('#canvas'),pixel=q('#pixel'),inspect=q('#inspect');
 if(canvas){
- inspect.addEventListener('click',()=>{const state=canvas.classList.toggle('inspecting');inspect.setAttribute('aria-pressed',state);inspect.textContent=state?'✓ PIXELS INSPECTED':'⌖ INSPECT THE PIXELS'});
+ inspect.addEventListener('click',()=>{const state=canvas.classList.toggle('inspecting');inspect.setAttribute('aria-pressed',state);q('span',inspect).textContent=state?'PIXELS INSPECTED':'INSPECT THE PIXELS'});
  function clampSticker(){
   if(!pixel.style.left)return;
   pixel.style.left=Math.max(10,Math.min(canvas.clientWidth-pixel.offsetWidth-12,pixel.offsetLeft))+'px';
  }
- let drag=null,moved=false;pixel.addEventListener('pointerdown',e=>{if(e.button!==0)return;const r=pixel.getBoundingClientRect(),c=canvas.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,l:pixel.offsetLeft,t:pixel.offsetTop};moved=false;pixel.setPointerCapture(e.pointerId)});pixel.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(moved){pixel.style.left=Math.max(10,Math.min(canvas.clientWidth-pixel.offsetWidth-12,drag.l+dx))+'px';pixel.style.top=Math.max(12,Math.min(canvas.clientHeight-pixel.offsetHeight-12,drag.t+dy))+'px';pixel.style.right='auto';pixel.style.bottom='auto'}});pixel.addEventListener('pointerup',()=>drag=null);pixel.addEventListener('pointercancel',()=>drag=null);let sticker=0;pixel.addEventListener('click',()=>{if(moved){moved=false;return}pixel.textContent=['not even pixels.','yes, we noticed.','made with love ♡'][++sticker%3];pixel.setAttribute('aria-label',pixel.textContent+' Press to change or drag the sticker.');clampSticker()});window.addEventListener('resize',()=>{pixel.removeAttribute('style')});
+ let drag=null,moved=false;pixel.addEventListener('pointerdown',e=>{if(e.button!==0)return;const r=pixel.getBoundingClientRect(),c=canvas.getBoundingClientRect();drag={x:e.clientX,y:e.clientY,l:pixel.offsetLeft,t:pixel.offsetTop};moved=false;pixel.setPointerCapture(e.pointerId)});pixel.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(moved){canvas.classList.add('played');pixel.style.left=Math.max(10,Math.min(canvas.clientWidth-pixel.offsetWidth-12,drag.l+dx))+'px';pixel.style.top=Math.max(12,Math.min(canvas.clientHeight-pixel.offsetHeight-12,drag.t+dy))+'px';pixel.style.right='auto';pixel.style.bottom='auto'}});pixel.addEventListener('pointerup',()=>drag=null);pixel.addEventListener('pointercancel',()=>drag=null);let sticker=0;pixel.addEventListener('click',()=>{if(moved){moved=false;return}canvas.classList.add("played");pixel.textContent=['not even pixels.','yes, we noticed.','made with love ♡'][++sticker%3];pixel.setAttribute('aria-label',pixel.textContent+' Press to change or drag the sticker.');clampSticker()});window.addEventListener('resize',()=>{pixel.removeAttribute('style')});
  pixel.addEventListener('keydown',e=>{
   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
   e.preventDefault();
+  canvas.classList.add('played');
   pixel.style.left=(pixel.offsetLeft+({ArrowLeft:-12,ArrowRight:12}[e.key]||0))+'px';
   pixel.style.top=Math.max(12,Math.min(canvas.clientHeight-pixel.offsetHeight-12,pixel.offsetTop+({ArrowUp:-12,ArrowDown:12}[e.key]||0)))+'px';
   pixel.style.bottom=pixel.style.right='auto';clampSticker()
