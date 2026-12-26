@@ -116,7 +116,7 @@
                       
                       <input type="hidden" name="quantity" value="1">
                       
-                      <button type="submit" name="add" class="kl-button">Add to cart</button>
+                      <button type="submit" name="add" class="kl-button">Add to demo bag</button>
                     </form>
                   
                   <a class="kl-detail" href="#notice">View full details <span aria-hidden="true">↗</span></a>
@@ -143,7 +143,7 @@
                       
                       <input type="hidden" name="quantity" value="1">
                       
-                      <button type="submit" name="add" class="kl-button">Add to cart</button>
+                      <button type="submit" name="add" class="kl-button">Add to demo bag</button>
                     </form>
                   
                   <a class="kl-detail" href="#notice">View full details <span aria-hidden="true">↗</span></a>
@@ -282,6 +282,6 @@
       disconnectedCallback() { this.disconnectController?.abort(); }
     });
   }
-document.addEventListener('submit',event=>{event.preventDefault();const f=event.target;const variant=f.querySelector('select');document.getElementById('notice').textContent='Demo bag · 1 × '+f.closest('article').querySelector('h3').textContent+(variant?' / '+variant.selectedOptions[0].textContent.trim():'')+'. No real order.'});
+document.addEventListener('submit',event=>{event.preventDefault();const f=event.target;const variant=f.querySelector('select');document.getElementById('notice').textContent='Demo bag · 1 × '+f.closest('article').querySelector('h3').textContent+(variant?' / '+variant.selectedOptions[0].textContent.trim():'')+'. No order placed.'});
 document.addEventListener('click',event=>{let link=event.target.closest('a[href="#notice"]');if(link){event.preventDefault();document.getElementById('notice').textContent=link.closest('article').querySelector('h3').textContent+' · A connected shop would open this product page.';}});
-document.getElementById('colour').onclick=()=>{let l=document.querySelector('kanc-lookbook');const alt=l.style.getPropertyValue('--kl-accent').trim()==='#572418';l.style.setProperty('--kl-accent',alt?'#234137':'#572418');l.style.setProperty('--kl-bg',alt?'#e1e8df':'#f8f3eb');};</script></body></html>
+document.getElementById('colour').onclick=()=>{let l=document.querySelector('kanc-lookbook');const alt=l.style.getPropertyValue('--kl-accent').trim()==='#572418';l.style.setProperty('--kl-accent',alt?'#234137':'#572418');l.style.setProperty('--kl-bg',alt?'#e1e8df':'#f8f3eb');};</script><script>if(parent!==window){const resize=()=>parent.postMessage({demoHeight:Math.ceil(document.body.getBoundingClientRect().height)},location.origin);new ResizeObserver(resize).observe(document.body);resize()}</script></body></html>
