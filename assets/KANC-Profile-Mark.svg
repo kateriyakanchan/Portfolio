@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 96 96" role="img" aria-labelledby="name description">
+  <title id="name">KANC Studio · Proposed profile mark</title>
+  <desc id="description">A lowercase paper-coloured k followed by a persimmon dot in an ink circle.</desc>
+  <circle id="ink" cx="48" cy="48" r="48" fill="#21201E"/>
+  <path id="lowercase-k" fill="#F1E8D6" d="M22 21H34V50L48 35H64L47 52L64 74H49L38 59L34 63V74H22Z"/>
+  <circle id="persimmon" cx="73" cy="68" r="6.5" fill="#F16A43"/>
+</svg>
